@@ -27,7 +27,7 @@ def load_candidates(path):
 
 def remote_release_commit(name, release, run):
     ref = f'refs/tags/{release}'
-    lines = run('git', 'ls-remote', f'https://github.com/olibartfast/{name}.git', ref, ref + '^{}')
+    lines = run('git', 'ls-remote', f'https://github.com/neuriplo/{name}.git', ref, ref + '^{}')
     refs = dict((parts[1], parts[0]) for line in lines.splitlines() if len(parts := line.split()) == 2)
     commit = refs.get(ref + '^{}', refs.get(ref, ''))
     if not re.fullmatch(r'[0-9a-f]{40}', commit):
@@ -38,7 +38,7 @@ def remote_release_commit(name, release, run):
 def verify_candidate(name, source, head, release, candidate, run):
     if head != candidate['commit']:
         raise ValueError(f'{name}: source does not match the candidate SHA')
-    remote = run('git', 'ls-remote', f'https://github.com/olibartfast/{name}.git', candidate['ref'])
+    remote = run('git', 'ls-remote', f'https://github.com/neuriplo/{name}.git', candidate['ref'])
     if remote.split() != [head, candidate['ref']]:
         raise ValueError(f'{name}: candidate SHA does not match its declared remote branch')
     # A candidate must contain the latest release, preventing an old checkout

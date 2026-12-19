@@ -37,5 +37,5 @@ if [[ -n "$script_dir" && -f "$script_dir/scripts/install.py" ]]; then
 fi
 bootstrap_dir="$(mktemp -d -t neuriplo-bootstrap.XXXXXXXX)"
 trap 'rm -rf -- "$bootstrap_dir"' EXIT
-git clone --depth 1 https://github.com/olibartfast/neuriplo-ui.git "$bootstrap_dir/ui"
+git clone --depth 1 https://github.com/neuriplo/neuriplo-ui.git "$bootstrap_dir/ui"
 python3 "$bootstrap_dir/ui/scripts/install.py" "$@"

@@ -14,11 +14,11 @@ class ReleaseResolutionTests(unittest.TestCase):
     def test_rate_limit_uses_the_official_latest_release_redirect(self):
         error = HTTPError('https://api.github.com', 403, 'rate limit', {'X-RateLimit-Remaining': '0'}, None)
         response = MagicMock()
-        response.__enter__.return_value.geturl.return_value = 'https://github.com/olibartfast/neuriplo-infer/releases/tag/v0.11.2'
+        response.__enter__.return_value.geturl.return_value = 'https://github.com/neuriplo/neuriplo-infer/releases/tag/v0.11.2'
         with patch.object(releases.urllib.request, 'urlopen', side_effect=[error, response]) as fetch:
             self.assertEqual(releases.latest_release('neuriplo-infer'), 'v0.11.2')
         self.assertEqual(fetch.call_args.args[0].get_method(), 'HEAD')
-        self.assertEqual(fetch.call_args.args[0].full_url, 'https://github.com/olibartfast/neuriplo-infer/releases/latest')
+        self.assertEqual(fetch.call_args.args[0].full_url, 'https://github.com/neuriplo/neuriplo-infer/releases/latest')
 
     def test_permission_failure_does_not_fall_back(self):
         error = HTTPError('https://api.github.com', 403, 'forbidden', {'X-RateLimit-Remaining': '42'}, None)
@@ -29,9 +29,9 @@ class ReleaseResolutionTests(unittest.TestCase):
 
     def test_unexpected_redirect_cannot_substitute_a_release(self):
         error = HTTPError('https://api.github.com', 403, 'rate limit', {'X-RateLimit-Remaining': '0'}, None)
-        for url in ['https://example.com/olibartfast/neuriplo-infer/releases/tag/v9.0.0',
+        for url in ['https://example.com/neuriplo/neuriplo-infer/releases/tag/v9.0.0',
                     'https://github.com/other/neuriplo-infer/releases/tag/v9.0.0',
-                    'https://github.com/olibartfast/neuriplo-infer/releases/latest']:
+                    'https://github.com/neuriplo/neuriplo-infer/releases/latest']:
             response = MagicMock()
             response.__enter__.return_value.geturl.return_value = url
             with patch.object(releases.urllib.request, 'urlopen', side_effect=[error, response]):

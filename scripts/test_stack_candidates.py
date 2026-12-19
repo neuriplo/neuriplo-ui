@@ -37,7 +37,7 @@ class CandidateTest(unittest.TestCase):
         identity = verify_candidate('neuriplo', '/source', SHA, 'v0.11.2', {'commit': SHA, 'ref': REF}, run)
         self.assertIsNone(identity['release'])
         self.assertEqual(identity['baseline_release'], 'v0.11.2')
-        self.assertIn('https://github.com/olibartfast/neuriplo.git', run.call_args_list[0].args)
+        self.assertIn('https://github.com/neuriplo/neuriplo.git', run.call_args_list[0].args)
         self.assertIn('merge-base', run.call_args_list[2].args)
 
     def test_wrong_source_or_remote_is_rejected(self):

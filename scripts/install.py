@@ -25,7 +25,7 @@ from github_release import latest_release as release
 from sdk_provenance import libtorch_sdk, litert_sdk
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = 'https://github.com/olibartfast/neuriplo-ui.git'
+REPO = 'https://github.com/neuriplo/neuriplo-ui.git'
 BACKENDS = ('onnx_runtime', 'openvino', 'tensorrt', 'executorch', 'opencv_dnn', 'nert', 'libtorch', 'libtensorflow', 'litert')
 PACKAGES = ('build-essential', 'cmake', 'ninja-build', 'pkg-config', 'git', 'curl',
             'wget', 'unzip', 'xz-utils', 'zstd', 'ca-certificates', 'python3',
@@ -135,8 +135,9 @@ def check_platform():
 def clone(name, destination, tag=None):
     if destination.exists():
         raise ValueError(f'Refusing to overwrite source checkout: {destination}')
+    owner = 'olibartfast' if name == 'videocapture' else 'neuriplo'
     command(['git', 'clone', '--depth', '1', '--branch', tag or 'master',
-             f'https://github.com/olibartfast/{name}.git', destination])
+             f'https://github.com/{owner}/{name}.git', destination])
     if tag:
         command(['git', '-C', destination, 'checkout', '--detach', tag])
     return command(['git', '-C', destination, 'rev-parse', 'HEAD'], capture=True).strip()

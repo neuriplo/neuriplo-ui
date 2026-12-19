@@ -8,7 +8,7 @@ Automatic provisioning targets Ubuntu 24.04 on x86_64. Internet access is needed
 for installation. Model weights and input data are supplied separately.
 
 Use `install.sh` from a repository checkout or
-[download it](https://raw.githubusercontent.com/olibartfast/neuriplo-ui/master/install.sh)
+[download it](https://raw.githubusercontent.com/neuriplo/neuriplo-ui/master/install.sh)
 and run it with Bash. The standalone script bootstraps its own checkout and
 missing Git/Python prerequisites; you do not need to prepare Node or SDKs.
 
@@ -193,8 +193,8 @@ LibTorch run requires **Input sizes** `1,3,640,640`; the TensorFlow and LiteRT
 exports have NHWC inputs `1,640,640,3` and infer their dimensions from the model.
 
 Export references are available in the sibling
-[object-detection guide](https://github.com/olibartfast/neuriplo-tasks/blob/v0.8.2/export/detection/ObjectDetection.md)
-and the [SavedModel launch examples](https://github.com/olibartfast/neuriplo-infer/blob/v0.11.2/.vscode/launch.json).
+[object-detection guide](https://github.com/neuriplo/neuriplo-tasks/blob/v0.8.2/export/detection/ObjectDetection.md)
+and the [SavedModel launch examples](https://github.com/neuriplo/neuriplo-infer/blob/v0.11.2/.vscode/launch.json).
 The tested SavedModel and FP32 TFLite files were generated from the same YOLO26s
 ONNX graph using `onnx2tf` with signature definitions enabled (`-osd`).
 
