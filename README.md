@@ -25,26 +25,26 @@ Neuriplo is split across independently versioned repositories:
 
 | Repository | Role |
 | --- | --- |
-| [neuriplo-ui](https://github.com/olibartfast/neuriplo-ui) | Web interface, local API adapter and browser tests. |
-| [neuriplo-infer](https://github.com/olibartfast/neuriplo-infer) | C++ executable that runs local and client-server inference. |
-| [neuriplo](https://github.com/olibartfast/neuriplo) | Inference backend integrations. |
-| [neuriplo-tasks](https://github.com/olibartfast/neuriplo-tasks) | Task contracts, preprocessing, postprocessing and model export tools. |
+| [neuriplo-ui](https://github.com/neuriplo/neuriplo-ui) | Web interface, local API adapter and browser tests. |
+| [neuriplo-infer](https://github.com/neuriplo/neuriplo-infer) | C++ executable that runs local and client-server inference. |
+| [neuriplo](https://github.com/neuriplo/neuriplo) | Inference backend integrations. |
+| [neuriplo-tasks](https://github.com/neuriplo/neuriplo-tasks) | Task contracts, preprocessing, postprocessing and model export tools. |
 | [videocapture](https://github.com/olibartfast/videocapture) | Image/video capture and output writing. |
-| [neuriplo-kserve-client](https://github.com/olibartfast/neuriplo-kserve-client) | KServe V2 HTTP/gRPC client used by the inference application. |
-| [neuriplo-kserve-runtime](https://github.com/olibartfast/neuriplo-kserve-runtime) | Optional KServe-compatible model server. |
-| [nert](https://github.com/olibartfast/nert) | Experimental first-party ONNX inference runtime. |
-| [neuriplo-platform](https://github.com/olibartfast/neuriplo-platform) | Architecture, compatibility sets and ecosystem documentation. |
+| [neuriplo-kserve-client](https://github.com/neuriplo/neuriplo-kserve-client) | KServe V2 HTTP/gRPC client used by the inference application. |
+| [neuriplo-kserve-runtime](https://github.com/neuriplo/neuriplo-kserve-runtime) | Optional KServe-compatible model server. |
+| [nert](https://github.com/neuriplo/nert) | Experimental first-party ONNX inference runtime. |
+| [neuriplo-platform](https://github.com/neuriplo/neuriplo-platform) | Architecture, compatibility sets and ecosystem documentation. |
 
 The inference application pins its C++ dependencies; their version numbers do
 not need to match. The UI discovers the capabilities compiled into that application.
 
 ## Install the complete application
 
-On Ubuntu 24.04 x86_64, [download the installer](https://raw.githubusercontent.com/olibartfast/neuriplo-ui/master/install.sh)
+On Ubuntu 24.04 x86_64, [download the installer](https://raw.githubusercontent.com/neuriplo/neuriplo-ui/master/install.sh)
 in your browser, or use:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/olibartfast/neuriplo-ui/master/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/neuriplo/neuriplo-ui/master/install.sh -o install.sh
 ```
 
 Choose a native installation or Docker; no existing checkout, Git or Node setup
