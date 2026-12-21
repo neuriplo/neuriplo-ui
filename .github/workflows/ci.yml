@@ -8,15 +8,99 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
+  schedule:
+    # Weekly extended run, skipped by ci-scope if main has no commit in 7 days.
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      full_matrix:
+        description: 'Run extended installer matrix'
+        type: boolean
+        default: true
 
+# Two-speed CI: checks and browser tests stay on every PR/main push; the
+# installer matrix runs only for the full-ci label, v* tags, an active weekly
+# schedule, or dispatch. Label events must not cancel an in-progress fast gate
+# and tags must never be cancelled mid-release.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: >-
+    ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}${{ github.event_name == 'schedule' && '-schedule' || '' }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') && github.event.action != 'labeled' }}
 
 jobs:
+  ci-scope:
+    name: CI scope
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'full-ci' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run_fast: ${{ steps.decide.outputs.run_fast }}
+      run_extended: ${{ steps.decide.outputs.run_extended }}
+    steps:
+      - uses: actions/checkout@v7
+        if: ${{ github.event_name == 'schedule' }}
+        with:
+          fetch-depth: 0
+
+      - name: Decide CI scope
+        id: decide
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          REF: ${{ github.ref }}
+          FULL_MATRIX: ${{ inputs.full_matrix }}
+        run: |
+          set -euo pipefail
+          run_fast=false
+          run_extended=false
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            if [[ "$EVENT_ACTION" == "labeled" ]]; then
+              if [[ "$LABEL_NAME" == "full-ci" ]]; then
+                run_extended=true
+              fi
+            else
+              run_fast=true
+              if [[ "$PR_LABELS" == *'"full-ci"'* ]]; then
+                run_extended=true
+              fi
+            fi
+          elif [[ "$REF" == refs/tags/v* ]]; then
+            run_fast=true
+            run_extended=true
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            run_fast=true
+            if [[ "$FULL_MATRIX" == "true" ]]; then
+              run_extended=true
+            fi
+          elif [[ "$EVENT_NAME" == "schedule" ]]; then
+            if [[ -n "$(git log -1 --since='7 days ago' HEAD)" ]]; then
+              run_extended=true
+            fi
+          else
+            run_fast=true
+          fi
+          echo "run_fast=${run_fast}" >> "$GITHUB_OUTPUT"
+          echo "run_extended=${run_extended}" >> "$GITHUB_OUTPUT"
+          echo "CI scope: event=${EVENT_NAME} action=${EVENT_ACTION} fast=${run_fast} extended=${run_extended}"
+
   checks:
+    needs: ci-scope
+    if: ${{ needs.ci-scope.outputs.run_fast == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -37,6 +121,8 @@ jobs:
       - run: npm run typecheck
 
   build-and-test:
+    needs: ci-scope
+    if: ${{ needs.ci-scope.outputs.run_fast == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -71,6 +157,8 @@ jobs:
           retention-days: 7
 
   installer-smoke:
+    needs: ci-scope
+    if: ${{ needs.ci-scope.outputs.run_extended == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
