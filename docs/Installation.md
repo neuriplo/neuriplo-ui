@@ -8,7 +8,7 @@ Automatic provisioning targets Ubuntu 24.04 on x86_64. Internet access is needed
 for installation. Model weights and input data are supplied separately.
 
 Use `install.sh` from a repository checkout or
-[download it](https://raw.githubusercontent.com/neuriplo/neuriplo-ui/master/install.sh)
+[download it](https://raw.githubusercontent.com/neuriplo/neuriplo-ui/main/install.sh)
 and run it with Bash. The standalone script bootstraps its own checkout and
 missing Git/Python prerequisites; you do not need to prepare Node or SDKs.
 

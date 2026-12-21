@@ -22,7 +22,7 @@
 - Contract versioning and provenance checks are agent tooling, not user-facing
   UI choices. Preserve the single human-facing application.
 
-- The UI checkout must include current remote master before browser validation
+- The UI checkout must include current remote main before browser validation
   or recording. The stack gate checks this and records UI source hashes.
 
 - Before a release, validate the applicable task/model/backend matrix with real

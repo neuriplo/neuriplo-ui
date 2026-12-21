@@ -40,11 +40,11 @@ not need to match. The UI discovers the capabilities compiled into that applicat
 
 ## Install the complete application
 
-On Ubuntu 24.04 x86_64, [download the installer](https://raw.githubusercontent.com/neuriplo/neuriplo-ui/master/install.sh)
+On Ubuntu 24.04 x86_64, [download the installer](https://raw.githubusercontent.com/neuriplo/neuriplo-ui/main/install.sh)
 in your browser, or use:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/neuriplo/neuriplo-ui/master/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/neuriplo/neuriplo-ui/main/install.sh -o install.sh
 ```
 
 Choose a native installation or Docker; no existing checkout, Git or Node setup
@@ -195,7 +195,7 @@ export NEURIPLO_INFER_BIN=/path/to/build/app/neuriplo-infer
 npm run validate:stack
 ```
 
-The gate also blocks a UI checkout missing commits from current remote master
+The gate also blocks a UI checkout missing commits from current remote main
 and records the UI commit and source hashes alongside the runtime evidence.
 
 The gate verifies clean release sources, independent infer/core/tasks versions,

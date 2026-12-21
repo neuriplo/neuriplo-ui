@@ -42,20 +42,20 @@ def ui_identity():
     origin = run('git', '-C', str(root), 'remote', 'get-url', 'origin')
     # Public GitHub reads do not require an SSH agent or host-key prompts.
     query_origin = re.sub(r'^git@github\.com:', 'https://github.com/', origin)
-    remote = run('git', '-C', str(root), 'ls-remote', query_origin, 'refs/heads/master').split()[0]
+    remote = run('git', '-C', str(root), 'ls-remote', query_origin, 'refs/heads/main').split()[0]
     ancestor = subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', remote, head],
                               capture_output=True).returncode == 0
     verify_ui_revision(ancestor)
-    return {'commit': head, 'remote_master': remote,
+    return {'commit': head, 'remote_main': remote,
             'source_sha256': {str(p.relative_to(root)): digest(p)
                               for folder in ['apps/web/src', 'apps/server/src']
                               for p in sorted((root / folder).rglob('*')) if p.is_file()},
             'package_lock_sha256': digest(root / 'package-lock.json')}
 
 
-def verify_ui_revision(includes_current_master):
-    if not includes_current_master:
-        raise ValueError('UI checkout is behind current origin/master; fetch and integrate it before browser validation')
+def verify_ui_revision(includes_current_main):
+    if not includes_current_main:
+        raise ValueError('UI checkout is behind current origin/main; fetch and integrate it before browser validation')
 
 
 
