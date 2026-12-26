@@ -2,6 +2,14 @@
 
 Web UI and end-to-end test harness for the Neuriplo inference pipeline.
 
+> **Use a tagged release when available.** This repository is still pre-release
+> and does not have a release tag yet. Until the first tag is published, pin the
+> exact commit recorded for it in the
+> [platform version matrix](https://github.com/neuriplo/neuriplo-platform/blob/main/versions.yaml)
+> rather than tracking a moving branch tip. Once tagging starts, always build
+> from a release tag (`main`, `master`, `develop`, and feature branches are
+> development snapshots).
+
 The UI discovers tasks, models, backends, workflows, sources, and advanced
 parameters from `neuriplo-infer --capabilities`; the frontend does not hard-code
 them.
